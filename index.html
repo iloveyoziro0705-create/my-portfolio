@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hair Salon LUMIA｜表参道駅徒歩4分の完全予約制プライベートサロン。あなたらしい美しさを、もっと自由に。">
+  <meta name="keywords" content="美容院,表参道,原宿,完全予約制,Hair Salon LUMIA,ヘアサロン">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Hair Salon LUMIA｜表参道の完全予約制プライベートサロン">
+  <meta property="og:description" content="表参道駅徒歩4分。あなたらしい美しさを、もっと自由に。完全予約制のプライベートサロン。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/ogp.jpg.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="Hair Salon LUMIA">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Hair Salon LUMIA｜表参道の完全予約制プライベートサロン</title>
+
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@200;300;400&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            lu: {
+              ivory:   '#fdfbf7',
+              cream:   '#f8f2e8',
+              beige:   '#f0e6d6',
+              sand:    '#e4d3bc',
+              gold:    '#c9a96e',
+              'gold-lt': '#dfc898',
+              'gold-dk': '#a0814f',
+              'gold-pl': '#faf3e4',
+              text:    '#2c2116',
+              sub:     '#6b5a48',
+              muted:   '#9e8e7a',
+              border:  '#e8ddd0',
+              white:   '#ffffff',
+            }
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            serif:   ['"Noto Serif JP"', 'serif'],
+            sans:    ['"Noto Sans JP"', 'sans-serif'],
+            num:     ['"Playfair Display"', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #fdfbf7;
+      color: #2c2116;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── Warm shadows ── */
+    .shadow-warm    { box-shadow: 0 4px 28px rgba(180,140,90,0.10); }
+    .shadow-warm-md { box-shadow: 0 6px 40px rgba(180,140,90,0.14); }
+    .shadow-warm-lg { box-shadow: 0 12px 60px rgba(180,140,90,0.18); }
+
+    /* ── Section label ── */
+    .sec-badge {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 13px;
+      letter-spacing: 0.25em;
+      color: #c9a96e;
+    }
+
+    .sec-title {
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 300;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      color: #2c2116;
+      line-height: 1.7;
+      letter-spacing: 0.04em;
+      text-wrap: balance;
+    }
+
+    /* 段落テキストの1文字残り（orphan）防止 */
+    p {
+      text-wrap: pretty;
+      overflow-wrap: break-word;
+    }
+    h2, h3 {
+      text-wrap: balance;
+    }
+
+    .gold-rule {
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c9a96e, transparent);
+      margin: 18px auto 0;
+    }
+
+    /* ── Reveal animation ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.9s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: 0.1s; }
+    .reveal-d2 { transition-delay: 0.2s; }
+    .reveal-d3 { transition-delay: 0.3s; }
+
+    /* ── Gold button ── */
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 32px;
+      background: #c9a96e;
+      color: #fff;
+      border-radius: 9999px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    .btn-gold:hover { background: #a0814f; box-shadow: 0 6px 24px rgba(180,140,90,0.35); }
+
+    .btn-outline-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 32px;
+      border: 1px solid #c9a96e;
+      color: #c9a96e;
+      border-radius: 9999px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      transition: background 0.3s, color 0.3s;
+    }
+    .btn-outline-gold:hover { background: #c9a96e; color: #fff; }
+
+    .btn-outline-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 32px;
+      border: 1px solid rgba(255,255,255,0.55);
+      color: #fff;
+      border-radius: 9999px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      transition: background 0.3s;
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.12); }
+
+    /* ── Line button ── */
+    .btn-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 14px 28px;
+      background: #06C755;
+      color: #fff;
+      border-radius: 9999px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      transition: opacity 0.3s;
+    }
+    .btn-line:hover { opacity: 0.85; }
+
+    /* ── Nav link ── */
+    .nav-link {
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      color: #6b5a48;
+      transition: color 0.25s;
+    }
+    .nav-link:hover { color: #c9a96e; }
+
+    /* ── Mobile menu ── */
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.45s ease, opacity 0.4s ease;
+    }
+    #mobile-menu.open { max-height: 520px; opacity: 1; }
+
+    /* ── Hero text ── */
+    .hero-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 400;
+      color: #fff;
+      letter-spacing: 0.22em;
+    }
+
+    /* ── Image hover zoom ── */
+    .img-zoom { overflow: hidden; }
+    .img-zoom img {
+      transition: transform 0.75s cubic-bezier(0.16,1,0.3,1);
+    }
+    .img-zoom:hover img { transform: scale(1.05); }
+
+    /* ── Price card ── */
+    .price-card { display: flex; flex-direction: column; }
+
+    /* ── Other menu row ── */
+    .menu-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 0;
+      border-bottom: 1px solid #e8ddd0;
+      font-size: 13.5px;
+    }
+    .menu-row:last-child { border-bottom: none; }
+
+    /* ── Gallery hover overlay ── */
+    .gallery-item { position: relative; overflow: hidden; border-radius: 1.5rem; }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.75s cubic-bezier(0.16,1,0.3,1);
+    }
+    .gallery-item:hover img { transform: scale(1.07); }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(44,33,22,0);
+      transition: background 0.4s;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+    .gallery-item:hover .gallery-overlay { background: rgba(44,33,22,0.28); }
+    .gallery-label {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s, transform 0.4s;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .gallery-item:hover .gallery-label { opacity: 1; transform: translateY(0); }
+
+    /* ── Num ── */
+    .font-num {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-feature-settings: "lnum","tnum";
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* ── Concept deco ── */
+    .deco-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(201,169,110,0.18);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════
+     HEADER
+════════════════════════════ -->
+<header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500" style="background:transparent;">
+  <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+    <div class="flex items-center justify-between h-18 sm:h-20" style="height:72px;">
+
+      <a href="#hero" class="flex flex-col items-start leading-none gap-0.5">
+        <span class="font-display text-[9px] tracking-[0.6em] uppercase" id="logo-sub" style="color:rgba(255,255,255,0.65);">Hair Salon</span>
+        <span class="hero-brand text-[22px] sm:text-[26px] leading-tight" id="logo-main">LUMIA</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8" id="desktop-nav">
+        <a href="#concept" class="nav-link" style="color:rgba(255,255,255,0.75);">コンセプト</a>
+        <a href="#menu"    class="nav-link" style="color:rgba(255,255,255,0.75);">メニュー</a>
+        <a href="#staff"   class="nav-link" style="color:rgba(255,255,255,0.75);">スタッフ</a>
+        <a href="#gallery" class="nav-link" style="color:rgba(255,255,255,0.75);">ギャラリー</a>
+        <a href="#access"  class="nav-link" style="color:rgba(255,255,255,0.75);">アクセス</a>
+        <a href="#reserve" class="nav-link" style="color:rgba(255,255,255,0.75);">ご予約</a>
+      </nav>
+
+      <a href="tel:0364275831" class="hidden lg:block btn-gold text-[10.5px]" id="nav-cta" style="background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.4);">
+        Reservation
+      </a>
+
+      <button id="hamburger" aria-label="メニュー" class="lg:hidden flex flex-col gap-[5px] p-2">
+        <span id="hb1" class="block w-5 h-px transition-all duration-300" style="background:rgba(255,255,255,0.85);"></span>
+        <span id="hb2" class="block w-5 h-px transition-all duration-300" style="background:rgba(255,255,255,0.85);"></span>
+        <span id="hb3" class="block w-5 h-px transition-all duration-300" style="background:rgba(255,255,255,0.85);"></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="lg:hidden border-t" style="background:#fdfbf7;border-color:#e8ddd0;">
+    <nav class="flex flex-col px-8 py-7 gap-5">
+      <a href="#concept" onclick="closeMobile()" class="nav-link text-sm">コンセプト</a>
+      <a href="#menu"    onclick="closeMobile()" class="nav-link text-sm">メニュー</a>
+      <a href="#staff"   onclick="closeMobile()" class="nav-link text-sm">スタッフ</a>
+      <a href="#gallery" onclick="closeMobile()" class="nav-link text-sm">ギャラリー</a>
+      <a href="#access"  onclick="closeMobile()" class="nav-link text-sm">アクセス</a>
+      <a href="#reserve" onclick="closeMobile()" class="nav-link text-sm">ご予約</a>
+      <a href="tel:0364275831" class="mt-2 btn-gold text-center text-[11px]">
+        Reservation · 03-6427-5831
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<!-- ════════════════════════════
+     HERO / FIRST VIEW
+════════════════════════════ -->
+<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+  <img
+    src="images/hero.jpg.png"
+    alt="Hair Salon LUMIA"
+    class="absolute inset-0 w-full h-full object-cover"
+  >
+  <!-- Soft warm overlay -->
+  <div class="absolute inset-0" style="background:linear-gradient(170deg,rgba(250,243,228,0.28) 0%,rgba(40,26,14,0.42) 100%);"></div>
+  <div class="absolute bottom-0 left-0 right-0 h-40" style="background:linear-gradient(to top,rgba(30,20,10,0.35),transparent);"></div>
+
+  <!-- Deco rings -->
+  <div class="deco-ring" style="width:480px;height:480px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+  <div class="deco-ring" style="width:360px;height:360px;top:50%;left:50%;transform:translate(-50%,-50%);border-color:rgba(201,169,110,0.12);"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 text-center px-6 max-w-xl">
+    <p class="reveal font-display italic text-[11px] tracking-[0.55em] mb-5" style="color:rgba(255,255,255,0.65);">
+      — Omotesando, Tokyo —
+    </p>
+    <h1 class="reveal reveal-d1 hero-brand mb-4" style="font-size:clamp(4.5rem,14vw,7rem);">
+      LUMIA
+    </h1>
+    <div class="reveal reveal-d1 mx-auto mb-5" style="width:48px;height:1px;background:rgba(201,169,110,0.7);"></div>
+    <p class="reveal reveal-d2 font-serif font-light leading-[1.9] mb-3" style="font-size:clamp(1.15rem,3.5vw,1.3rem);color:rgba(255,255,255,0.92);">
+      あなたらしい美しさを、もっと自由に。
+    </p>
+    <p class="reveal reveal-d2 font-display text-[10.5px] tracking-[0.4em] uppercase mb-10" style="color:rgba(255,255,255,0.55);">
+      完全予約制プライベートサロン
+    </p>
+    <div class="reveal reveal-d3 flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="tel:0364275831" class="btn-gold w-full sm:w-auto" style="min-height:52px;">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+        </svg>
+        電話でご予約
+      </a>
+      <a href="#concept" class="btn-outline-white w-full sm:w-auto" style="min-height:52px;">詳しく見る</a>
+    </div>
+  </div>
+
+  <!-- Scroll -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 select-none">
+    <div class="w-px h-10 relative overflow-hidden" style="background:rgba(255,255,255,0.15);">
+      <div style="position:absolute;top:-40%;left:0;width:100%;height:40%;background:rgba(255,255,255,0.6);animation:scroll-drip 1.9s ease-in-out infinite;"></div>
+    </div>
+    <span class="font-display italic text-[9px] tracking-[0.5em]" style="color:rgba(255,255,255,0.4);">scroll</span>
+  </div>
+</section>
+
+<style>
+  @keyframes scroll-drip { 0%{top:-40%} 100%{top:140%} }
+</style>
+
+
+<!-- ════════════════════════════
+     CONCEPT
+════════════════════════════ -->
+<section id="concept" class="relative py-28 sm:py-36 overflow-hidden" style="background:#fdfbf7;">
+  <!-- Background deco rings -->
+  <div class="deco-ring absolute -left-32 top-1/3" style="width:400px;height:400px;"></div>
+  <div class="deco-ring absolute -right-24 bottom-1/4" style="width:300px;height:300px;"></div>
+
+  <div class="relative z-10 max-w-5xl mx-auto px-6 sm:px-10 lg:px-16">
+
+    <!-- Header -->
+    <div class="text-center mb-14 reveal">
+      <span class="sec-badge">— Concept —</span>
+      <h2 class="sec-title mt-3">あなたらしい美しさを、もっと自由に。</h2>
+      <div class="gold-rule"></div>
+    </div>
+
+    <!-- Story text -->
+    <div class="max-w-xl mx-auto mb-16 reveal">
+      <p class="text-lu-sub text-[14px] leading-[2.2] mb-5 text-left sm:text-center">
+        お客様一人ひとりの「なりたい」に寄り添い、髪を通して毎日が少し楽しくなるようなスタイルをご提案します。
+      </p>
+      <p class="text-lu-sub text-[14px] leading-[2.2] mb-5 text-left sm:text-center">
+        トレンドだけを追うのではなく、その人らしさを引き出すことを大切にし、長く愛されるヘアデザインを目指しています。
+      </p>
+      <p class="text-lu-sub text-[14px] leading-[2.2] text-left sm:text-center">
+        上質な技術と心地よい空間で、特別なサロン体験をお届けします。
+      </p>
+    </div>
+
+    <!-- 3 Feature cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6">
+
+      <div class="reveal bg-lu-white rounded-3xl p-9 shadow-warm text-center">
+        <div class="w-14 h-14 rounded-full mx-auto mb-6 flex items-center justify-center" style="background:#faf3e4;">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="#c9a96e" stroke-width="1.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/>
+          </svg>
+        </div>
+        <p class="font-display italic text-lu-gold text-[10.5px] tracking-widest uppercase mb-3">Private</p>
+        <h3 class="font-serif text-[15px] font-normal text-lu-text mb-3 leading-relaxed">完全予約制プライベート空間</h3>
+        <p class="text-[13px] text-lu-muted leading-[2]">他のお客様を気にせず、あなただけのリラックスした時間をお過ごしいただけます。</p>
+      </div>
+
+      <div class="reveal reveal-d1 bg-lu-white rounded-3xl p-9 shadow-warm text-center">
+        <div class="w-14 h-14 rounded-full mx-auto mb-6 flex items-center justify-center" style="background:#faf3e4;">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="#c9a96e" stroke-width="1.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+          </svg>
+        </div>
+        <p class="font-display italic text-lu-gold text-[10.5px] tracking-widest uppercase mb-3">Counseling</p>
+        <h3 class="font-serif text-[15px] font-normal text-lu-text mb-3 leading-relaxed">丁寧なカウンセリング</h3>
+        <p class="text-[13px] text-lu-muted leading-[2]">ライフスタイルやご要望をじっくりお聞きし、お一人おひとりに最適なスタイルをご提案します。</p>
+      </div>
+
+      <div class="reveal reveal-d2 bg-lu-white rounded-3xl p-9 shadow-warm text-center">
+        <div class="w-14 h-14 rounded-full mx-auto mb-6 flex items-center justify-center" style="background:#faf3e4;">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="#c9a96e" stroke-width="1.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3l14 9-14 9V3z"/>
+          </svg>
+        </div>
+        <p class="font-display italic text-lu-gold text-[10.5px] tracking-widest uppercase mb-3">Technique</p>
+        <h3 class="font-serif text-[15px] font-normal text-lu-text mb-3 leading-relaxed">確かな技術力</h3>
+        <p class="text-[13px] text-lu-muted leading-[2]">国内外の最新トレンドと技術を取り入れながら、長く愛されるヘアデザインを目指しています。</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
+     MENU & PRICE
+════════════════════════════ -->
+<section id="menu" class="py-28 sm:py-36" style="background:#f8f2e8;">
+  <div class="max-w-5xl mx-auto px-6 sm:px-10 lg:px-16">
+
+    <div class="text-center mb-14 reveal">
+      <span class="sec-badge">— Menu & Price —</span>
+      <h2 class="sec-title mt-3">メニュー・料金</h2>
+      <div class="gold-rule"></div>
+      <p class="font-display italic text-lu-muted text-[11px] tracking-widest mt-4">All prices include tax</p>
+    </div>
+
+    <!-- 3 cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-4 lg:gap-6 items-end mb-12">
+
+      <!-- Standard -->
+      <div class="reveal price-card bg-lu-white rounded-3xl p-9 shadow-warm">
+        <p class="font-display italic text-lu-muted text-[10px] tracking-widest uppercase mb-4">Standard</p>
+        <h3 class="font-serif text-xl font-normal text-lu-text mb-1 tracking-wide">カット</h3>
+        <p class="font-display italic text-[11px] tracking-widest text-lu-muted uppercase mb-5">Cut</p>
+        <div class="h-px mb-6" style="background:linear-gradient(90deg,transparent,#e8ddd0,transparent);"></div>
+        <ul class="space-y-2.5 mb-8 flex-1">
+          <li class="flex items-center gap-2.5 text-[13px] text-lu-sub">
+            <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#c9a96e;"></span>
+            シャンプー・ブロー込み
+          </li>
+          <li class="flex items-center gap-2.5 text-[13px] text-lu-sub">
+            <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#c9a96e;"></span>
+            施術前カウンセリング
+          </li>
+          <li class="flex items-center gap-2.5 text-[13px] text-lu-sub">
+            <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#c9a96e;"></span>
+            スタイリングレクチャー
+          </li>
+        </ul>
+        <div class="mt-auto pt-4 border-t" style="border-color:#e8ddd0;">
+          <p class="font-num font-medium text-lu-text" style="font-size:2.25rem;line-height:1;">¥5,500</p>
+          <p class="font-display italic text-[10px] tracking-widest text-lu-muted mt-1">Tax included</p>
+        </div>
+      </div>
+
+      <!-- Featured: Cut + Color -->
+      <div class="reveal reveal-d1 price-card relative rounded-3xl p-10 shadow-warm-lg md:-translate-y-5" style="background:linear-gradient(160deg,#c9a96e 0%,#a0814f 100%);">
+        <!-- Badge -->
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+          <span class="font-display italic text-[10px] tracking-[0.35em] bg-lu-white text-lu-gold px-5 py-1.5 rounded-full shadow-warm whitespace-nowrap" style="border:1px solid rgba(201,169,110,0.35);">
+            おすすめ
+          </span>
+        </div>
+        <p class="font-display italic text-white/70 text-[10px] tracking-widest uppercase mb-4 mt-2">Most Popular</p>
+        <h3 class="font-serif text-xl font-normal text-white mb-1 tracking-wide leading-snug">カット＋カラー</h3>
+        <p class="font-display italic text-[11px] tracking-widest text-white/55 uppercase mb-5">Cut &amp; Color</p>
+        <div class="h-px mb-6" style="background:rgba(255,255,255,0.2);"></div>
+        <ul class="space-y-2.5 mb-8 flex-1">
+          <li class="flex items-center gap-2.5 text-[13px] text-white/80">
+            <span class="w-1 h-1 rounded-full flex-shrink-0 bg-white/60"></span>
+            カット＋全体カラー
+          </li>
+          <li class="flex items-center gap-2.5 text-[13px] text-white/80">
+            <span class="w-1 h-1 rounded-full flex-shrink-0 bg-white/60"></span>
+            シャンプー・ブロー込み
+          </li>
+          <li class="flex items-center gap-2.5 text-[13px] text-white/80">
+            <span class="w-1 h-1 rounded-full flex-shrink-0 bg-white/60"></span>
+            施術前カウンセリング
+          </li>
+          <li class="flex items-center gap-2.5 text-[13px] text-white/80">
+            <span class="w-1 h-1 rounded-full flex-shrink-0 bg-white/60"></span>
+            スタイリングレクチャー
+          </li>
+        </ul>
+        <div class="mt-auto pt-4" style="border-top:1px solid rgba(255,255,255,0.2);">
+          <p class="font-num font-medium text-white" style="font-size:2.6rem;line-height:1;">¥12,800</p>
+          <p class="font-display italic text-[10px] tracking-widest text-white/50 mt-1">Tax included</p>
+        </div>
+      </div>
+
+      <!-- Premium -->
+      <div class="reveal reveal-d2 price-card bg-lu-white rounded-3xl p-9 shadow-warm">
+        <p class="font-display italic text-lu-muted text-[10px] tracking-widest uppercase mb-4">Premium</p>
+        <h3 class="font-serif text-xl font-normal text-lu-text mb-1 tracking-wide leading-snug">プレミアム<br>フルコース</h3>
+        <p class="font-display italic text-[11px] tracking-widest text-lu-muted uppercase mb-5">Full Course</p>
+        <div class="h-px mb-6" style="background:linear-gradient(90deg,transparent,#e8ddd0,transparent);"></div>
+        <ul class="space-y-2.5 mb-8 flex-1">
+          <li class="flex items-center gap-2.5 text-[13px] text-lu-sub">
+            <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#c9a96e;"></span>
+            カット＋カラー
+          </li>
+          <li class="flex items-center gap-2.5 text-[13px] text-lu-sub">
+            <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#c9a96e;"></span>
+            トリートメント
+          </li>
+          <li class="flex items-center gap-2.5 text-[13px] text-lu-sub">
+            <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#c9a96e;"></span>
+            全メニュー込みの完全対応
+          </li>
+        </ul>
+        <div class="mt-auto pt-4 border-t" style="border-color:#e8ddd0;">
+          <p class="font-num font-medium text-lu-text" style="font-size:2.25rem;line-height:1;">¥18,900</p>
+          <p class="font-display italic text-[10px] tracking-widest text-lu-muted mt-1">Tax included</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Other Menu -->
+    <div class="reveal max-w-lg mx-auto">
+      <p class="font-display italic text-lu-gold text-[11px] tracking-[0.35em] text-center mb-5">— Other Menu —</p>
+      <!-- モバイル：2列カードグリッド / デスクトップ：リスト -->
+      <div class="grid grid-cols-2 sm:grid-cols-1 gap-3 sm:gap-0 sm:bg-lu-white sm:rounded-3xl sm:p-10 sm:shadow-warm">
+        <!-- sm以上はリスト行、sm未満はカード -->
+        <div class="bg-lu-white rounded-2xl px-4 py-4 shadow-warm sm:bg-transparent sm:rounded-none sm:shadow-none sm:p-0 sm:border-b sm:border-lu-border flex flex-col sm:flex-row sm:items-center sm:justify-between sm:py-4">
+          <span class="text-lu-muted font-display italic text-[9.5px] tracking-widest uppercase sm:hidden mb-1">Menu</span>
+          <span class="text-lu-sub text-[13px]">カット＋白髪染め</span>
+          <span class="font-num font-medium text-lu-text text-[15px] sm:text-[13px] mt-1 sm:mt-0">¥13,500</span>
+        </div>
+        <div class="bg-lu-white rounded-2xl px-4 py-4 shadow-warm sm:bg-transparent sm:rounded-none sm:shadow-none sm:p-0 sm:border-b sm:border-lu-border flex flex-col sm:flex-row sm:items-center sm:justify-between sm:py-4">
+          <span class="text-lu-muted font-display italic text-[9.5px] tracking-widest uppercase sm:hidden mb-1">Menu</span>
+          <span class="text-lu-sub text-[13px]">カット＋パーマ</span>
+          <span class="font-num font-medium text-lu-text text-[15px] sm:text-[13px] mt-1 sm:mt-0">¥13,800</span>
+        </div>
+        <div class="bg-lu-white rounded-2xl px-4 py-4 shadow-warm sm:bg-transparent sm:rounded-none sm:shadow-none sm:p-0 sm:border-b sm:border-lu-border flex flex-col sm:flex-row sm:items-center sm:justify-between sm:py-4">
+          <span class="text-lu-muted font-display italic text-[9.5px] tracking-widest uppercase sm:hidden mb-1">Menu</span>
+          <span class="text-lu-sub text-[13px]">カット＋縮毛矯正</span>
+          <span class="font-num font-medium text-lu-text text-[15px] sm:text-[13px] mt-1 sm:mt-0">¥19,800</span>
+        </div>
+        <div class="bg-lu-white rounded-2xl px-4 py-4 shadow-warm sm:bg-transparent sm:rounded-none sm:shadow-none sm:p-0 sm:border-b sm:border-lu-border flex flex-col sm:flex-row sm:items-center sm:justify-between sm:py-4">
+          <span class="text-lu-muted font-display italic text-[9.5px] tracking-widest uppercase sm:hidden mb-1">Menu</span>
+          <span class="text-lu-sub text-[13px]">トリートメント</span>
+          <span class="font-num font-medium text-lu-text text-[15px] sm:text-[13px] mt-1 sm:mt-0">¥4,400</span>
+        </div>
+        <div class="bg-lu-white rounded-2xl px-4 py-4 shadow-warm sm:bg-transparent sm:rounded-none sm:shadow-none sm:p-0 sm:border-b sm:border-lu-border flex flex-col sm:flex-row sm:items-center sm:justify-between sm:py-4">
+          <span class="text-lu-muted font-display italic text-[9.5px] tracking-widest uppercase sm:hidden mb-1">Menu</span>
+          <span class="text-lu-sub text-[13px]">ヘッドスパ</span>
+          <span class="font-num font-medium text-lu-text text-[15px] sm:text-[13px] mt-1 sm:mt-0">¥5,500</span>
+        </div>
+        <div class="bg-lu-white rounded-2xl px-4 py-4 shadow-warm sm:bg-transparent sm:rounded-none sm:shadow-none sm:p-0 flex flex-col sm:flex-row sm:items-center sm:justify-between sm:py-4">
+          <span class="text-lu-muted font-display italic text-[9.5px] tracking-widests uppercase sm:hidden mb-1">Menu</span>
+          <span class="text-lu-sub text-[13px]">前髪カット</span>
+          <span class="font-num font-medium text-lu-text text-[15px] sm:text-[13px] mt-1 sm:mt-0">¥1,100</span>
+        </div>
+      </div>
+      <p class="font-display italic text-[10.5px] tracking-wider text-lu-muted text-center mt-5 leading-loose">
+        ※ ロング料金（肩下10cm以上）別途 ¥1,100〜
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
+     STAFF
+════════════════════════════ -->
+<section id="staff" class="py-28 sm:py-36" style="background:#fdfbf7;">
+  <div class="max-w-4xl mx-auto px-6 sm:px-10 lg:px-16">
+
+    <div class="text-center mb-14 reveal">
+      <span class="sec-badge">— Our Stylist —</span>
+      <h2 class="sec-title mt-3">スタッフ紹介</h2>
+      <div class="gold-rule"></div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-7 sm:gap-8">
+
+      <!-- Stylist 1 -->
+      <div class="reveal bg-lu-white rounded-3xl overflow-hidden shadow-warm">
+        <div class="img-zoom">
+          <img
+            src="images/staff-yamada-yuki.jpg.png"
+            alt="山田 由希"
+            class="w-full object-cover"
+            style="height:280px;"
+          >
+        </div>
+        <div class="p-7 sm:p-8">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="font-display italic text-[9.5px] tracking-[0.4em] uppercase px-3 py-1 rounded-full" style="background:#faf3e4;color:#c9a96e;border:1px solid rgba(201,169,110,0.3);">Director</span>
+          </div>
+          <h3 class="font-serif text-lg font-normal text-lu-text mb-0.5 tracking-wide">山田 由希</h3>
+          <p class="font-display italic text-[11px] tracking-[0.2em] text-lu-muted mb-4">Yuki Yamada</p>
+          <div class="h-px mb-4" style="background:linear-gradient(90deg,#e8ddd0,transparent);"></div>
+          <p class="text-[13px] text-lu-sub leading-[2]">
+            美容師歴15年。大手サロンでトップスタイリストを経験後、独立。一人ひとりの個性を大切にした、長く愛されるスタイルづくりが得意です。
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="font-display italic text-[9.5px] tracking-widest text-lu-gold border px-2.5 py-1" style="border-color:rgba(201,169,110,0.4);border-radius:9999px;">カラー</span>
+            <span class="font-display italic text-[9.5px] tracking-widest text-lu-gold border px-2.5 py-1" style="border-color:rgba(201,169,110,0.4);border-radius:9999px;">白髪ぼかし</span>
+            <span class="font-display italic text-[9.5px] tracking-widest text-lu-gold border px-2.5 py-1" style="border-color:rgba(201,169,110,0.4);border-radius:9999px;">ハイライト</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stylist 2 -->
+      <div class="reveal reveal-d1 bg-lu-white rounded-3xl overflow-hidden shadow-warm">
+        <div class="img-zoom">
+          <img
+            src="images/staff-suzuki-hana.jpg.png"
+            alt="鈴木 花"
+            class="w-full object-cover"
+            style="height:280px;"
+          >
+        </div>
+        <div class="p-7 sm:p-8">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="font-display italic text-[9.5px] tracking-[0.4em] uppercase px-3 py-1 rounded-full" style="background:#faf3e4;color:#c9a96e;border:1px solid rgba(201,169,110,0.3);">Stylist</span>
+          </div>
+          <h3 class="font-serif text-lg font-normal text-lu-text mb-0.5 tracking-wide">鈴木 花</h3>
+          <p class="font-display italic text-[11px] tracking-[0.2em] text-lu-muted mb-4">Hana Suzuki</p>
+          <div class="h-px mb-4" style="background:linear-gradient(90deg,#e8ddd0,transparent);"></div>
+          <p class="text-[13px] text-lu-sub leading-[2]">
+            美容師歴8年。海外留学でカラーリング技術を磨いて帰国。透明感あふれるカラーと骨格に寄り添ったカットで、自然な美しさを引き出します。
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="font-display italic text-[9.5px] tracking-widest text-lu-gold border px-2.5 py-1" style="border-color:rgba(201,169,110,0.4);border-radius:9999px;">透明感カラー</span>
+            <span class="font-display italic text-[9.5px] tracking-widest text-lu-gold border px-2.5 py-1" style="border-color:rgba(201,169,110,0.4);border-radius:9999px;">骨格診断</span>
+            <span class="font-display italic text-[9.5px] tracking-widest text-lu-gold border px-2.5 py-1" style="border-color:rgba(201,169,110,0.4);border-radius:9999px;">トリートメント</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
+     STYLE GALLERY
+════════════════════════════ -->
+<section id="gallery" class="py-28 sm:py-36" style="background:#f8f2e8;">
+  <div class="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16">
+
+    <div class="text-center mb-14 reveal">
+      <span class="sec-badge">— Style Gallery —</span>
+      <h2 class="sec-title mt-3">スタイルギャラリー</h2>
+      <div class="gold-rule"></div>
+      <p class="font-display italic text-lu-muted text-[11px] tracking-widest mt-4">Our Works</p>
+    </div>
+
+    <!-- Grid — asymmetric layout -->
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4" style="grid-auto-rows:220px;">
+
+      <div class="gallery-item col-span-1 row-span-2" style="grid-row: span 2;">
+        <img src="images/gallery-natural-cut.jpg.png" alt="Natural Cut">
+        <div class="gallery-overlay"><span class="gallery-label">Natural Cut</span></div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/gallery-color.jpg.png" alt="Color">
+        <div class="gallery-overlay"><span class="gallery-label">Color</span></div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/gallery-highlight.jpg.png" alt="Highlight">
+        <div class="gallery-overlay"><span class="gallery-label">Highlight</span></div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/gallery-short-bob.jpg.png" alt="Short Bob">
+        <div class="gallery-overlay"><span class="gallery-label">Short Bob</span></div>
+      </div>
+
+      <div class="gallery-item row-span-1">
+        <img src="images/gallery-treatment.jpg.png" alt="Treatment">
+        <div class="gallery-overlay"><span class="gallery-label">Treatment</span></div>
+      </div>
+
+      <div class="gallery-item col-span-1 row-span-2" style="grid-row: span 2;">
+        <img src="images/gallery-perm.jpg.png" alt="Perm">
+        <div class="gallery-overlay"><span class="gallery-label">Perm</span></div>
+      </div>
+
+      <div class="gallery-item col-span-2">
+        <img src="images/gallery-gray-blend.jpg.png" alt="Gray Blend" style="width:100%;height:100%;object-fit:cover;">
+        <div class="gallery-overlay"><span class="gallery-label">Gray Blend</span></div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-10 reveal">
+      <a href="#cta" class="btn-outline-gold">
+        ご予約・お問い合わせ
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
+     ACCESS
+════════════════════════════ -->
+<section id="access" class="py-28 sm:py-36" style="background:#fdfbf7;">
+  <div class="max-w-5xl mx-auto px-6 sm:px-10 lg:px-16">
+
+    <div class="text-center mb-14 reveal">
+      <span class="sec-badge">— Access —</span>
+      <h2 class="sec-title mt-3">店舗情報・アクセス</h2>
+      <div class="gold-rule"></div>
+    </div>
+
+    <div class="reveal grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <!-- Info card -->
+      <div class="bg-lu-white rounded-3xl p-9 sm:p-10 shadow-warm">
+        <p class="font-display italic text-lu-gold text-[10.5px] tracking-widest mb-7">— Salon Information —</p>
+        <dl class="space-y-0 divide-y text-[13px]" style="--tw-divide-opacity:1;border-color:#e8ddd0;">
+          <div class="flex gap-5 py-4 divide-y-0">
+            <dt class="w-20 flex-shrink-0 font-display italic text-[10.5px] tracking-wider text-lu-muted pt-0.5">住所</dt>
+            <dd class="text-lu-sub leading-relaxed">〒150-0001<br>東京都渋谷区神宮前5-18-8<br>LUMIA TERRACE 2F</dd>
+          </div>
+          <div class="flex gap-5 py-4">
+            <dt class="w-20 flex-shrink-0 font-display italic text-[10.5px] tracking-wider text-lu-muted pt-0.5">アクセス</dt>
+            <dd class="text-lu-sub leading-relaxed">東京メトロ 表参道駅 A1出口 徒歩4分<br>JR原宿駅 徒歩10分</dd>
+          </div>
+          <div class="flex gap-5 py-4">
+            <dt class="w-20 flex-shrink-0 font-display italic text-[10.5px] tracking-wider text-lu-muted pt-0.5">電話</dt>
+            <dd><a href="tel:0364275831" class="font-num font-medium text-lu-text hover:text-lu-gold transition-colors">03-6427-5831</a></dd>
+          </div>
+          <div class="flex gap-5 py-4">
+            <dt class="w-20 flex-shrink-0 font-display italic text-[10.5px] tracking-wider text-lu-muted pt-0.5">営業時間</dt>
+            <dd class="text-lu-sub leading-relaxed">
+              平日・土日祝　10:00 – 20:00<br>
+              <span class="font-display italic text-[10.5px] tracking-wide text-lu-muted">最終受付 19:00</span>
+            </dd>
+          </div>
+          <div class="flex gap-5 py-4">
+            <dt class="w-20 flex-shrink-0 font-display italic text-[10.5px] tracking-wider text-lu-muted pt-0.5">定休日</dt>
+            <dd class="text-lu-sub">毎週火曜日</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Map -->
+      <div class="rounded-3xl overflow-hidden shadow-warm relative" style="min-height:360px;">
+        <iframe
+          src="https://maps.google.com/maps?q=東京都渋谷区神宮前5-18-8&t=&z=17&ie=UTF8&iwloc=&output=embed"
+          class="absolute inset-0 w-full h-full"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Hair Salon LUMIA アクセスマップ"
+        ></iframe>
+        <div class="absolute bottom-0 left-0 right-0 p-7" style="background:linear-gradient(to top,rgba(44,33,22,0.55),transparent);pointer-events:none;">
+          <p class="font-display italic text-[10px] tracking-[0.4em] text-white/75 uppercase mb-3">表参道駅 徒歩4分</p>
+          <a href="https://maps.google.com/?q=東京都渋谷区神宮前5-18-8" target="_blank" rel="noopener noreferrer"
+             class="btn-outline-white text-[10px] py-2.5 px-5" style="pointer-events:auto;">
+            Google Maps で開く
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
+     ONLINE RESERVATION
+════════════════════════════ -->
+<section id="reserve" class="py-28 sm:py-36" style="background:#f8f2e8;">
+  <div class="max-w-3xl mx-auto px-6 sm:px-10 lg:px-16">
+
+    <div class="text-center mb-12 reveal">
+      <span class="sec-badge">— Online Reservation —</span>
+      <h2 class="sec-title mt-3">オンライン予約</h2>
+      <div class="gold-rule"></div>
+      <p class="text-lu-sub text-[13.5px] leading-[2.1] mt-6 max-w-md mx-auto">
+        STORES予約から24時間いつでもご予約いただけます。<br>
+        初回のお客様も、まずはお気軽にどうぞ。
+      </p>
+    </div>
+
+    <!-- STORES予約 埋め込みエリア -->
+    <div class="reveal bg-lu-white rounded-3xl shadow-warm overflow-hidden">
+
+      <!--
+        ▼▼▼ STORES予約 埋め込みコード ▼▼▼
+        STORES予約ダッシュボード → 「予約ページの設定」→「ウィジェット設定」で
+        取得したコードをこのコメントと「プレースホルダー」divの間に貼り付け、
+        下のプレースホルダー div を削除してください。
+      -->
+
+      <!-- プレースホルダー（埋め込みコード設置後に削除） -->
+      <div class="flex flex-col items-center justify-center py-24 px-8 text-center gap-5" style="border:2px dashed #e4d3bc;">
+        <div class="w-16 h-16 rounded-full flex items-center justify-center" style="background:#faf3e4;">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="#c9a96e" stroke-width="1.3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <p class="font-serif text-lu-text text-[16px] tracking-wide">STORES予約 ウィジェット</p>
+        <p class="text-lu-muted text-[12.5px] leading-[2] max-w-sm">
+          STORES予約のダッシュボードから取得した<br>
+          埋め込みコードをここに貼り付けてください。
+        </p>
+        <div class="mt-1 px-5 py-3 rounded-2xl text-[11.5px] text-lu-sub leading-[1.9] text-left" style="background:#faf3e4;border:1px solid rgba(201,169,110,0.2);">
+          <span class="font-display italic text-lu-gold text-[10px] tracking-widest block mb-1">手順</span>
+          ① STORES予約にログイン<br>
+          ② 予約ページの設定 → ウィジェット設定<br>
+          ③ 「ウェブサイトに埋め込む」のコードをコピー<br>
+          ④ このプレースホルダーと差し替え
+        </div>
+      </div>
+      <!-- /プレースホルダー -->
+
+      <!--
+        ▲▲▲ ここまで ▲▲▲
+      -->
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
+     RESERVATION CTA
+════════════════════════════ -->
+<section id="cta" class="relative py-28 sm:py-36 overflow-hidden" style="background:linear-gradient(135deg,#e8d9c4 0%,#f0e6d6 50%,#e4d4bb 100%);">
+  <!-- Deco rings -->
+  <div class="deco-ring absolute -left-20 top-1/2 -translate-y-1/2" style="width:380px;height:380px;border-color:rgba(201,169,110,0.25);"></div>
+  <div class="deco-ring absolute -right-16 top-1/4" style="width:260px;height:260px;border-color:rgba(201,169,110,0.2);"></div>
+
+  <div class="relative z-10 max-w-2xl mx-auto px-6 sm:px-10 text-center reveal">
+    <span class="sec-badge" style="color:#a0814f;">— Reservation —</span>
+    <h2 class="sec-title mt-3 mb-5" style="color:#2c2116;">
+      お気軽にご予約・<br class="sm:hidden">ご相談ください
+    </h2>
+    <div class="gold-rule mb-7"></div>
+    <p class="text-lu-sub text-[13.5px] leading-[2.2] mb-10 max-w-md mx-auto">
+      初めてのご来店も大歓迎。<br>
+      無料カウンセリングでご要望をじっくりお聞きします。
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+      <a href="tel:0364275831" class="btn-gold w-full sm:w-auto shadow-warm-md" style="min-height:52px;">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+        </svg>
+        03-6427-5831
+      </a>
+      <a href="https://lin.ee/example" target="_blank" rel="noopener noreferrer" class="btn-line w-full sm:w-auto" style="min-height:52px;">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.105.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+        </svg>
+        LINE で予約する
+      </a>
+    </div>
+
+    <p class="font-display italic text-[10.5px] tracking-[0.3em] text-lu-muted mt-9 leading-loose">
+      10:00–20:00 &nbsp;／&nbsp; 火曜定休
+    </p>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
+     FOOTER
+════════════════════════════ -->
+<footer style="background:#2c2116;">
+  <div class="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 py-12 sm:py-16">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
+      <div>
+        <div class="flex flex-col gap-0.5 leading-none mb-5">
+          <span class="font-display text-[9px] tracking-[0.6em] uppercase" style="color:rgba(255,255,255,0.3);">Hair Salon</span>
+          <span class="hero-brand text-xl leading-tight" style="color:#c9a96e;">LUMIA</span>
+        </div>
+        <p class="font-display italic text-[10.5px] tracking-wider" style="color:rgba(255,255,255,0.3);">
+          〒150-0001 東京都渋谷区神宮前5-18-8 LUMIA TERRACE 2F
+        </p>
+        <p class="font-display italic text-[10.5px] tracking-wider mt-1" style="color:rgba(255,255,255,0.3);">
+          Tel. 03-6427-5831
+        </p>
+      </div>
+      <nav class="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-3">
+        <a href="#concept" class="font-display italic text-[10.5px] tracking-widest uppercase transition-colors" style="color:rgba(255,255,255,0.3);" onmouseover="this.style.color='rgba(201,169,110,0.8)'" onmouseout="this.style.color='rgba(255,255,255,0.3)'">コンセプト</a>
+        <a href="#menu"    class="font-display italic text-[10.5px] tracking-widest uppercase transition-colors" style="color:rgba(255,255,255,0.3);" onmouseover="this.style.color='rgba(201,169,110,0.8)'" onmouseout="this.style.color='rgba(255,255,255,0.3)'">メニュー</a>
+        <a href="#staff"   class="font-display italic text-[10.5px] tracking-widest uppercase transition-colors" style="color:rgba(255,255,255,0.3);" onmouseover="this.style.color='rgba(201,169,110,0.8)'" onmouseout="this.style.color='rgba(255,255,255,0.3)'">スタッフ</a>
+        <a href="#gallery" class="font-display italic text-[10.5px] tracking-widest uppercase transition-colors" style="color:rgba(255,255,255,0.3);" onmouseover="this.style.color='rgba(201,169,110,0.8)'" onmouseout="this.style.color='rgba(255,255,255,0.3)'">ギャラリー</a>
+        <a href="#access"  class="font-display italic text-[10.5px] tracking-widest uppercase transition-colors" style="color:rgba(255,255,255,0.3);" onmouseover="this.style.color='rgba(201,169,110,0.8)'" onmouseout="this.style.color='rgba(255,255,255,0.3)'">アクセス</a>
+        <a href="#cta"     class="font-display italic text-[10.5px] tracking-widest uppercase transition-colors" style="color:rgba(255,255,255,0.3);" onmouseover="this.style.color='rgba(201,169,110,0.8)'" onmouseout="this.style.color='rgba(255,255,255,0.3)'">ご予約</a>
+      </nav>
+    </div>
+    <div class="mt-10 pt-6 text-center" style="border-top:1px solid rgba(255,255,255,0.07);">
+      <p class="font-display italic text-[10px] tracking-[0.3em] uppercase" style="color:rgba(255,255,255,0.2);">
+        &copy; 2024 Hair Salon LUMIA. All Rights Reserved.
+      </p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ════════════════════════════
+     SCRIPTS
+════════════════════════════ -->
+<script>
+  // ── Header scroll state ──
+  const header   = document.getElementById('header');
+  const logoSub  = document.getElementById('logo-sub');
+  const logoMain = document.getElementById('logo-main');
+  const navLinks = document.querySelectorAll('#desktop-nav .nav-link');
+  const navCta   = document.getElementById('nav-cta');
+  const hbLines  = [document.getElementById('hb1'), document.getElementById('hb2'), document.getElementById('hb3')];
+
+  function updateHeader() {
+    const scrolled = window.scrollY > 60;
+    if (scrolled) {
+      header.style.background = 'rgba(253,251,247,0.96)';
+      header.style.backdropFilter = 'blur(12px)';
+      header.style.borderBottom = '1px solid #e8ddd0';
+      header.style.boxShadow = '0 2px 20px rgba(180,140,90,0.08)';
+      logoSub.style.color = 'rgba(158,142,122,1)';
+      logoMain.style.color = '#c9a96e';
+      navLinks.forEach(l => l.style.color = '#6b5a48');
+      navCta.style.background = '#c9a96e';
+      navCta.style.border = '1px solid #c9a96e';
+      navCta.style.color = '#fff';
+      hbLines.forEach(l => l.style.background = '#6b5a48');
+    } else {
+      header.style.background = 'transparent';
+      header.style.backdropFilter = '';
+      header.style.borderBottom = '';
+      header.style.boxShadow = '';
+      logoSub.style.color = 'rgba(255,255,255,0.65)';
+      logoMain.style.color = '#fff';
+      navLinks.forEach(l => l.style.color = 'rgba(255,255,255,0.75)');
+      navCta.style.background = 'rgba(255,255,255,0.18)';
+      navCta.style.border = '1px solid rgba(255,255,255,0.4)';
+      navCta.style.color = '#fff';
+      hbLines.forEach(l => l.style.background = 'rgba(255,255,255,0.85)');
+    }
+  }
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  updateHeader();
+
+  // ── Mobile menu ──
+  const hamburger  = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const hb1 = document.getElementById('hb1');
+  const hb2 = document.getElementById('hb2');
+  const hb3 = document.getElementById('hb3');
+  let menuOpen = false;
+
+  hamburger.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.classList.toggle('open', menuOpen);
+    if (menuOpen) {
+      hb1.style.cssText += ';transform:translateY(6px) rotate(45deg)';
+      hb2.style.cssText += ';opacity:0;transform:scaleX(0)';
+      hb3.style.cssText += ';transform:translateY(-6px) rotate(-45deg)';
+    } else {
+      hb1.style.transform = '';
+      hb2.style.opacity   = '1';
+      hb2.style.transform = '';
+      hb3.style.transform = '';
+    }
+  });
+
+  function closeMobile() {
+    menuOpen = false;
+    mobileMenu.classList.remove('open');
+    hb1.style.transform = '';
+    hb2.style.opacity   = '1';
+    hb2.style.transform = '';
+    hb3.style.transform = '';
+  }
+
+  document.addEventListener('click', e => {
+    if (menuOpen && !hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+      closeMobile();
+    }
+  });
+
+  // ── Scroll reveal ──
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -48px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  // Hero reveals (above fold)
+  document.querySelectorAll('#hero .reveal').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), 200 + i * 120);
+  });
+</script>
+
+</body>
+</html>
